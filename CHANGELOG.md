@@ -1,5 +1,11 @@
 # Journal des versions
 
+## 1.8.0 — 22 décembre 2026
+
+- **Le courriel se tape deux fois à l'inscription.** Si les deux adresses ne
+  sont pas les mêmes, on vous le dit avant de créer le compte : une faute de
+  frappe ne vous prive plus de vos courriels.
+
 ## 1.7.0 — 15 novembre 2026
 
 - **Le nom de l'entreprise qui gère la propriété** titre maintenant la barre
