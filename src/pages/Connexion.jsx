@@ -12,6 +12,7 @@ export default function Connexion() {
   const [mode, setMode] = useState(invite ? 'inscription' : 'connexion');
   const [nom, setNom] = useState('');
   const [courriel, setCourriel] = useState('');
+  const [courrielConfirme, setCourrielConfirme] = useState('');
   const [motDePasse, setMotDePasse] = useState('');
   const [erreur, setErreur] = useState('');
   const [occupe, setOccupe] = useState(false);
@@ -24,6 +25,12 @@ export default function Connexion() {
 
   const soumettre = (e) => {
     e.preventDefault();
+    // La seconde saisie ne sert qu'à se relire : une faute de frappe créerait
+    // un compte dont les courriels (mot de passe oublié) partiraient ailleurs.
+    if (mode === 'inscription' && courriel.trim().toLowerCase() !== courrielConfirme.trim().toLowerCase()) {
+      setErreur('Les deux adresses courriel ne sont pas les mêmes.');
+      return;
+    }
     lancer(() => (mode === 'connexion'
       ? actions.connexion(courriel.trim(), motDePasse)
       : actions.inscription(nom.trim(), courriel.trim(), motDePasse)));
@@ -73,6 +80,11 @@ export default function Connexion() {
         <Champ libelle="Courriel">
           <input type="email" value={courriel} onChange={(e) => setCourriel(e.target.value)} autoComplete="email" required />
         </Champ>
+        {mode === 'inscription' ? (
+          <Champ libelle="Confirmez votre courriel">
+            <input type="email" value={courrielConfirme} onChange={(e) => setCourrielConfirme(e.target.value)} autoComplete="email" required />
+          </Champ>
+        ) : null}
         <Champ libelle="Mot de passe" aide={mode === 'inscription' ? 'Au moins 6 caractères.' : null}>
           <input type="password" value={motDePasse} onChange={(e) => setMotDePasse(e.target.value)}
             autoComplete={mode === 'connexion' ? 'current-password' : 'new-password'} required minLength={6} />
